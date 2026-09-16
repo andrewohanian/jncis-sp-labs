@@ -1,0 +1,45 @@
+name: bgp
+mgmt:
+  network: fixedips
+  ipv4-subnet: 10.200.255.0/24
+
+topology:
+  kinds:
+    juniper_vjunosrouter:
+      image: vrnetlab/juniper_vjunos-router:25.4R1.12
+  nodes:
+    R1:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.2
+    R2:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.3
+    R3:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.4
+    R4:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.5
+    R5:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.6
+    R101:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.7
+    R102:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.8
+    R201:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.9
+
+  links:
+    - endpoints: ["R1:ge-0/0/0", "R4:ge-0/0/0"]
+    - endpoints: ["R1:ge-0/0/1", "R101:ge-0/0/0"]
+    - endpoints: ["R2:ge-0/0/0", "R4:ge-0/0/1"]
+    - endpoints: ["R2:ge-0/0/1", "R102:ge-0/0/0"]
+    - endpoints: ["R3:ge-0/0/0", "R4:ge-0/0/2"]
+    - endpoints: ["R3:ge-0/0/1", "R201:ge-0/0/0"]
+    - endpoints: ["R3:ge-0/0/2", "R5:ge-0/0/0"]
+    - endpoints: ["R5:ge-0/0/1", "R201:ge-0/0/1"]
+    - endpoints: ["R101:ge-0/0/1", "R102:ge-0/0/1"]
