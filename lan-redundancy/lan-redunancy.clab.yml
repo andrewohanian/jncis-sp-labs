@@ -1,0 +1,35 @@
+name: lan-redundancy
+mgmt:
+  network: fixedips
+  ipv4-subnet: 10.200.255.0/24
+
+topology:
+  kinds:
+    juniper_vjunosrouter:
+      image: vrnetlab/juniper_vjunos-router:25.4R1.12
+    juniper_vjunosswitch:
+      image: vrnetlab/juniper_vjunos-switch:25.4R1.12
+  nodes:
+    H1:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.2
+    SW1:
+      kind: juniper_vjunosswitch
+      mgmt-ipv4: 10.200.255.3
+    R1:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.4
+    R2:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.5
+    PE1:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.6
+
+  links:
+    - endpoints: ["H1:ge-0/0/0", "SW1:ge-0/0/0"]
+    - endpoints: ["H1:ge-0/0/1", "SW1:ge-0/0/3"]
+    - endpoints: ["R1:ge-0/0/0", "SW1:ge-0/0/1"]
+    - endpoints: ["R2:ge-0/0/0", "SW1:ge-0/0/2"]
+    - endpoints: ["R1:ge-0/0/1", "PE1:ge-0/0/1"]
+    - endpoints: ["R2:ge-0/0/1", "PE1:ge-0/0/2"]
