@@ -33,3 +33,5 @@ topology:
     - endpoints: ["R2:ge-0/0/0", "SW1:ge-0/0/2"]
     - endpoints: ["R1:ge-0/0/1", "PE1:ge-0/0/1"]
     - endpoints: ["R2:ge-0/0/1", "PE1:ge-0/0/2"]
+    - endpoints: ["R1:ge-0/0/2", "SW1:ge-0/0/4"]
+    - endpoints: ["R2:ge-0/0/2", "SW1:ge-0/0/5"]
