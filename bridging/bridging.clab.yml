@@ -25,6 +25,7 @@ topology:
     - endpoints: ["R2:ge-0/0/0", "R1:ge-0/0/2"]
     - endpoints: ["R3:ge-0/0/0", "R1:ge-0/0/3"]
     - endpoints: ["R2:ge-0/0/1", "R3:ge-0/0/1"]
+    - endpoints: ["R2:ge-0/0/4", "R3:ge-0/0/4"]
     - endpoints: ["HOST-RTR:ge-0/0/0", "R2:ge-0/0/2"]
     - endpoints: ["HOST-RTR:ge-0/0/1", "R2:ge-0/0/3"]
     - endpoints: ["HOST-RTR:ge-0/0/2", "R3:ge-0/0/2"]
