@@ -1,0 +1,39 @@
+name: spanning-tree
+mgmt:
+  network: fixedips
+  ipv4-subnet: 10.200.255.0/24
+
+topology:
+  kinds:
+    juniper_vjunosrouter:
+      image: vrnetlab/juniper_vjunos-router:25.4R1.12
+  nodes:
+    R1:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.2
+    R2:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.3
+    R3:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.4
+    R4:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.5
+    HOST-RTR:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.6
+
+  links:
+    - endpoints: ["R2:ge-0/0/0", "R1:ge-0/0/0"]
+    - endpoints: ["R3:ge-0/0/0", "R1:ge-0/0/1"]
+    - endpoints: ["R2:ge-0/0/1", "R3:ge-0/0/1"]
+    - endpoints: ["R2:ge-0/0/2", "R4:ge-0/0/2"]
+    - endpoints: ["R2:ge-0/0/3", "R4:ge-0/0/3"]
+    - endpoints: ["R3:ge-0/0/2", "R4:ge-0/0/0"]
+    - endpoints: ["HOST-RTR:ge-0/0/0", "R2:ge-0/0/4"]
+    - endpoints: ["HOST-RTR:ge-0/0/1", "R4:ge-0/0/1"]
+    - endpoints: ["HOST-RTR:ge-0/0/2", "R4:ge-0/0/4"]
+    - endpoints: ["HOST-RTR:ge-0/0/3", "R3:ge-0/0/3"]
+    - endpoints: ["HOST-RTR:ge-0/0/4", "R2:ge-0/0/5"]
+    - endpoints: ["HOST-RTR:ge-0/0/5", "R3:ge-0/0/4"]
