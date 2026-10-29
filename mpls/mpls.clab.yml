@@ -1,0 +1,45 @@
+name: mpls
+mgmt:
+  network: fixedips
+  ipv4-subnet: 10.200.255.0/24
+
+topology:
+  kinds:
+    juniper_vjunosrouter:
+      image: vrnetlab/juniper_vjunos-router:25.4R1.12
+  nodes:
+    PE1:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.2
+    PE2:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.3
+    P1:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.4
+    P2:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.5
+    P3:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.6
+    P4:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.7
+    CE1:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.8
+    CE2:
+      kind: juniper_vjunosrouter
+      mgmt-ipv4: 10.200.255.9
+
+  links:
+    - endpoints: ["PE1:ge-0/0/0", "CE1:ge-0/0/0"]
+    - endpoints: ["PE2:ge-0/0/0", "CE2:ge-0/0/0"]
+    - endpoints: ["PE1:ge-0/0/1", "P1:ge-0/0/1"]
+    - endpoints: ["PE1:ge-0/0/2", "P2:ge-0/0/1"]
+    - endpoints: ["PE1:ge-0/0/3", "P3:ge-0/0/1"]
+    - endpoints: ["PE2:ge-0/0/1", "P1:ge-0/0/2"]
+    - endpoints: ["PE2:ge-0/0/2", "P2:ge-0/0/2"]
+    - endpoints: ["PE2:ge-0/0/4", "P4:ge-0/0/2"]
+    - endpoints: ["P3:ge-0/0/4", "P4:ge-0/0/3"]
